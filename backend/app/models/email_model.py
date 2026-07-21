@@ -4,7 +4,6 @@ from sqlalchemy.orm import relationship
 from sqlalchemy.dialects.postgresql import UUID
 from database import Base
 
-
 class EmailLabelModel(Base):
     __tablename__ = "email_labels"
 
