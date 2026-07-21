@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: contact_list_postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: contacts_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - contact_list_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d contacts_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: contact_list_fastapi_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgrespassword@db:5432/contacts_db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../backend/app:/app  # Live hot-reloading for Python code changes
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: contact_list_react_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - backend
+    volumes:
+      - ../frontend/app:/app
+      - /app/node_modules  # Prevents local node_modules from overwriting container dependencies
+
+volumes:
+  contact_list_postgres_data:
