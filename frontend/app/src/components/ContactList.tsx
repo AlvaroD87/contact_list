@@ -24,39 +24,6 @@ const ContactList = () => {
     }
 
     return (
-    // <div className="w-full">
-    //     <table className="w-full table-fixed border-collapse border border-gray-500">
-    //         <colgroup>
-    //             <col className="w-[35%]" />
-    //             <col className="w-[65%]" />
-    //         </colgroup>
-    //         <thead>
-    //             <tr>
-    //                 <th className="border border-gray-300 p-2 text-left">Name</th>
-    //                 <th className="border border-gray-300 p-2 text-left">Email</th>
-    //             </tr>
-    //         </thead>
-    //         <tbody>
-    //             {contacts?.map((contact: Contact) => (
-    //                 <tr key={contact.id}>
-    //                     <td className="border border-gray-300 p-2 align-top">
-    //                         {contact.first_name} {contact.second_name} {contact.first_surname} {contact.second_surname}
-    //                     </td>
-    //                     <td className="border border-gray-300 p-2 align-top">
-    //                         <select className="w-full p-1 border rounded">
-    //                             {contact.emails.map((email) => (
-    //                                 <option key={email.id} value={email.email}>
-    //                                     {email.label.name} - {email.email}
-    //                                 </option>
-    //                             ))}
-    //                         </select>
-    //                     </td>
-    //                 </tr>
-    //             ))} 
-    //         </tbody>
-    //     </table>
-    // </div>
-
     <div className="w-full max-w-5xl mx-auto p-6">
         {/* Top Bar with Header and Navigation Button */}
         <div className="flex justify-between items-center mb-6">
