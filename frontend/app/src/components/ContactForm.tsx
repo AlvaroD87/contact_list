@@ -15,7 +15,7 @@ const ContactForm = () => {
         emails: []
     })
     const {mutate, isPending} = useCreateContact()
-    const {data: emailLabels, isLoading, error} = useEmailLabels()
+    const {data: emailLabels} = useEmailLabels()
     const navigate = useNavigate()
 
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -167,20 +167,29 @@ const ContactForm = () => {
                             </div>
                         </div>
                     </div>
-                    
-                    <div className="md:col-span-2 pt-2">
-                        <button 
-                            type="submit"
-                            disabled={isPending}
-                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                        >
-                            {isPending ? "Creating..." : "Create"}
-                        </button>
-                    </div>
+                {/* <div className="md:col-span-2 pt-2"> */}
+                <div className="flex justify-start gap-3 pt-2">
+                    <button
+                        type="button"
+                        onClick={() => navigate("/")}
+                        className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-medium transition-colors"
+                    >
+                        Cancel
+                    </button>
+                </div>
+                <div className="flex justify-end gap-3 pt-2">
+                    <button 
+                        type="submit"
+                        disabled={isPending}
+                        className="px-4 py-2 border bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    >
+                        {isPending ? "Creating..." : "Create"}
+                    </button>
+                </div>
                 </form>
 
                 <EmailLabelForm isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen}/>
-            
+                
             </div>
         </div>
 
