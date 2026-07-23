@@ -17,3 +17,6 @@ class EmailService:
                 detail="Label already exist"
             )
         return await self.repository.create(email_label_data)
+    
+    async def get_email_labels(self) -> list[EmailLabelModel]:
+        return await self.repository.get_all()

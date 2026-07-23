@@ -27,3 +27,13 @@ export const deleteContact = async (id: string) => {
     const response = await apiClient.delete(`/contact/${id}`)
     return response.data
 }
+
+export const getAllEmailLabels = async () => {
+    const response = await apiClient.get("/emails/label/all");
+    return response.data;
+};
+
+export const createNewEmailLabel = async (label: {name: string}) => {
+    const response = await apiClient.post("/emails/label/create", label)
+    return response.data;
+}

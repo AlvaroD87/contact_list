@@ -21,3 +21,9 @@ class EmailLabelRepository:
         result = await self.session.execute(query)
 
         return result.scalars().first()
+
+    async def get_all(self) -> EmailLabelModel | None:
+        query = select(EmailLabelModel)
+        result = await self.session.execute(query)
+
+        return result.scalars().all()

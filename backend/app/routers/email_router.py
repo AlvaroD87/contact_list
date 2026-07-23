@@ -12,3 +12,7 @@ ServiceDep = Annotated[EmailService, Depends()]
 @router.post("/label/create", response_model=EmailLabelResponse, status_code=status.HTTP_201_CREATED)
 async def create_email_label(email_label_data: EmailLabelCreate, service: ServiceDep):
     return await service.create_email_label(email_label_data)
+
+@router.get("/label/all", response_model=list[EmailLabelResponse], status_code=status.HTTP_200_OK)
+async def get_all_email_labels(service: ServiceDep):
+    return await service.get_email_labels()
